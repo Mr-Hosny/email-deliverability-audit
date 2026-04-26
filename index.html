@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" type="image/png" href="A3.png">
+<title>Email Deliverability Audit + Fix — $497 — WealthyEmail</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=IBM+Plex+Mono:wght@400;500&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold: #B8902E;
+  --gold-soft: #FDF6E7;
+  --gold-mid: #D4A843;
+  --ink: #0a0c10;
+  --ink2: #2a2d35;
+  --muted: #6c7280;
+  --rule: #E5E5E5;
+  --bg: #FAFAF8;
+  --white: #FFFFFF;
+  --green: #2c9b5e;
+  --mono: 'IBM Plex Mono', monospace;
+  --serif: 'Playfair Display', serif;
+  --sans: 'Lato', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--bg); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
+
+@keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@keyframes ticker { 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── Nav ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px; height: 56px;
+  background: rgba(10,12,16,0.97); backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(184,144,46,0.2);
+}
+.nav-logo { font-family: var(--mono); font-size: 13px; font-weight: 500; color: white; letter-spacing: 0.05em; }
+.nav-logo span { color: var(--gold); }
+.nav-cta { background: var(--gold); color: var(--ink); font-family: var(--sans); font-size: 12px; font-weight: 700; padding: 8px 18px; border: none; cursor: pointer; letter-spacing: 0.06em; text-transform: uppercase; transition: background 0.2s; text-decoration: none; white-space: nowrap; }
+.nav-cta:hover { background: var(--gold-mid); }
+
+/* ── Ticker ── */
+.ticker-wrap { background: var(--ink); overflow: hidden; padding: 9px 0; margin-top: 56px; border-bottom: 1px solid rgba(184,144,46,0.25); }
+.ticker-inner { display: flex; width: max-content; animation: ticker 28s linear infinite; }
+.ticker-item { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.5); padding: 0 40px; letter-spacing: 0.08em; white-space: nowrap; }
+.ticker-item::before { content: '◆'; margin-right: 16px; color: var(--gold); opacity: 0.7; }
+
+/* ── Hero ── */
+.hero {
+  min-height: 88vh; display: flex; align-items: center;
+  padding: 80px 40px 60px;
+  background: var(--ink);
+  position: relative; overflow: hidden;
+  border-bottom: 3px solid var(--gold);
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(184,144,46,0.04) 79px, rgba(184,144,46,0.04) 80px),
+    repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(184,144,46,0.04) 79px, rgba(184,144,46,0.04) 80px);
+  pointer-events: none;
+}
+.hero-grid { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 400px; gap: 80px; align-items: center; width: 100%; position: relative; }
+.hero-eyebrow { font-family: var(--mono); font-size: 11px; color: var(--gold); letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 20px; animation: fadeUp 0.5s ease both; }
+.hero h1 { font-family: var(--serif); font-size: clamp(32px,5vw,62px); font-weight: 900; line-height: 1.08; color: white; margin-bottom: 24px; animation: fadeUp 0.6s ease 0.1s both; }
+.hero h1 em { font-style: italic; color: var(--gold); }
+.hero-sub { font-size: clamp(15px,2vw,17px); color: rgba(255,255,255,0.6); line-height: 1.7; max-width: 480px; margin-bottom: 32px; font-weight: 300; animation: fadeUp 0.6s ease 0.2s both; }
+.hero-proof { display: flex; gap: 28px; flex-wrap: wrap; animation: fadeUp 0.6s ease 0.3s both; }
+.hero-stat .n { font-family: var(--serif); font-size: clamp(22px,3vw,28px); font-weight: 700; color: var(--gold); }
+.hero-stat .l { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.4; margin-top: 2px; }
+
+/* ── Price card ── */
+.price-card {
+  background: rgba(255,255,255,0.04);
+  border: 1.5px solid rgba(184,144,46,0.4);
+  padding: 36px 28px;
+  position: relative;
+  animation: fadeUp 0.7s ease 0.2s both;
+}
+.price-card::before {
+  content: 'MOST POPULAR';
+  position: absolute; top: -12px; left: 24px;
+  background: var(--gold); color: var(--ink);
+  font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em;
+  padding: 4px 10px; font-weight: 500;
+}
+.price-tag { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+.price-tag .amount { font-family: var(--serif); font-size: clamp(40px,6vw,52px); font-weight: 900; color: white; line-height: 1; }
+.price-tag .orig { font-size: 18px; color: rgba(255,255,255,0.3); text-decoration: line-through; }
+.price-desc { font-size: 13px; color: rgba(255,255,255,0.4); margin-bottom: 24px; font-family: var(--mono); letter-spacing: 0.04em; }
+.price-items { list-style: none; margin-bottom: 28px; display: flex; flex-direction: column; gap: 10px; }
+.price-items li { font-size: 13px; color: rgba(255,255,255,0.7); display: flex; gap: 10px; align-items: flex-start; }
+.price-items li::before { content: '✓'; color: var(--green); font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+.buy-btn { display: block; width: 100%; background: var(--gold); color: var(--ink); font-family: var(--sans); font-size: 14px; font-weight: 700; padding: 15px; text-align: center; border: none; cursor: pointer; letter-spacing: 0.06em; text-transform: uppercase; transition: background 0.2s, transform 0.1s; text-decoration: none; }
+.buy-btn:hover { background: var(--gold-mid); transform: translateY(-1px); }
+.buy-btn:active { transform: translateY(0); }
+.price-note { font-family: var(--mono); font-size: 10px; color: rgba(255,255,255,0.25); text-align: center; margin-top: 10px; letter-spacing: 0.06em; }
+
+/* ── Section base ── */
+.section-inner { max-width: 960px; margin: 0 auto; }
+.section-label { font-family: var(--mono); font-size: 11px; color: var(--gold); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
+.section-h { font-family: var(--serif); font-size: clamp(24px,4vw,44px); font-weight: 700; line-height: 1.15; color: var(--ink); margin-bottom: 20px; }
+.section-h em { font-style: italic; color: var(--gold); }
+
+/* ── Problem ── */
+.problem { padding: 100px 40px; border-bottom: 1px solid var(--rule); background: var(--white); }
+.problem-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; margin-top: 48px; border: 1px solid var(--rule); background: var(--rule); }
+.prob-item { padding: 32px 28px; background: var(--bg); }
+.prob-num { font-family: var(--mono); font-size: 36px; font-weight: 500; color: var(--rule); line-height: 1; margin-bottom: 12px; }
+.prob-title { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.prob-body { font-size: 13px; color: var(--muted); line-height: 1.65; }
+
+/* ── How it works ── */
+.how { padding: 100px 40px; background: var(--bg); border-bottom: 1px solid var(--rule); }
+.steps { margin-top: 56px; display: flex; flex-direction: column; }
+.step { display: grid; grid-template-columns: 80px 1fr; gap: 32px; padding: 32px 0; border-bottom: 1px solid var(--rule); align-items: start; }
+.step:last-child { border-bottom: none; }
+.step-num { font-family: var(--mono); font-size: 48px; font-weight: 500; color: var(--rule); line-height: 1; padding-top: 4px; }
+.step-content h3 { font-family: var(--serif); font-size: 20px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.step-content p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+.step-tag { display: inline-block; font-family: var(--mono); font-size: 10px; color: var(--gold); background: var(--gold-soft); padding: 3px 8px; margin-bottom: 10px; letter-spacing: 0.08em; }
+
+/* ── Deliverables ── */
+.deliverables { padding: 100px 40px; border-bottom: 1px solid var(--rule); background: var(--white); }
+.del-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: var(--rule); margin-top: 48px; border: 1px solid var(--rule); }
+.del-item { background: var(--bg); padding: 32px 28px; }
+.del-icon { width: 36px; height: 36px; border: 1px solid rgba(184,144,46,0.3); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+.del-title { font-size: 15px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+.del-body { font-size: 13px; color: var(--muted); line-height: 1.65; }
+.del-time { font-family: var(--mono); font-size: 10px; color: var(--gold); margin-top: 12px; letter-spacing: 0.06em; }
+
+/* ── Proof ── */
+.proof { padding: 100px 40px; background: var(--bg); border-bottom: 1px solid var(--rule); }
+.quotes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; }
+.quote-card { border: 1px solid var(--rule); padding: 28px 24px; position: relative; background: var(--white); }
+.quote-card::before { content: '\201C'; font-family: var(--serif); font-size: 72px; color: rgba(184,144,46,0.15); position: absolute; top: 8px; left: 16px; line-height: 1; }
+.quote-text { font-size: 15px; color: var(--ink2); line-height: 1.75; padding-top: 24px; font-style: italic; font-family: var(--serif); }
+.quote-author { margin-top: 20px; font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.06em; }
+.quote-result { display: inline-block; background: var(--gold-soft); color: #7A5200; font-family: var(--mono); font-size: 10px; padding: 3px 8px; margin-top: 8px; letter-spacing: 0.06em; }
+
+/* ── FAQ ── */
+.faq { padding: 100px 40px; border-bottom: 1px solid var(--rule); background: var(--white); }
+.faq-list { margin-top: 48px; max-width: 720px; }
+.faq-item { border-top: 1px solid var(--rule); }
+.faq-q { width: 100%; text-align: left; background: none; border: none; padding: 20px 0; font-size: 15px; font-weight: 700; color: var(--ink); cursor: pointer; display: flex; justify-content: space-between; align-items: center; font-family: var(--sans); gap: 16px; }
+.faq-q:hover { color: var(--gold); }
+.faq-q .arrow { font-size: 18px; color: var(--muted); transition: transform 0.2s; font-family: var(--mono); flex-shrink: 0; }
+.faq-q.open .arrow { transform: rotate(45deg); color: var(--gold); }
+.faq-a { font-size: 14px; color: var(--muted); line-height: 1.75; padding-bottom: 20px; display: none; }
+.faq-a.open { display: block; }
+
+/* ── Final CTA ── */
+.final-cta { padding: 120px 40px; background: var(--ink); text-align: center; position: relative; overflow: hidden; }
+.final-cta::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(184,144,46,0.03) 79px, rgba(184,144,46,0.03) 80px),
+    repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(184,144,46,0.03) 79px, rgba(184,144,46,0.03) 80px);
+  pointer-events: none;
+}
+.final-cta .eyebrow { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.3); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 20px; position: relative; }
+.final-cta h2 { font-family: var(--serif); font-size: clamp(28px,5vw,56px); font-weight: 900; color: white; line-height: 1.1; margin-bottom: 16px; position: relative; }
+.final-cta h2 em { font-style: italic; color: var(--gold); }
+.final-cta p { font-size: clamp(14px,2vw,16px); color: rgba(255,255,255,0.5); max-width: 480px; margin: 0 auto 40px; font-weight: 300; line-height: 1.7; position: relative; }
+.final-btn { display: inline-block; background: var(--gold); color: var(--ink); font-family: var(--sans); font-size: 15px; font-weight: 700; padding: 18px 48px; border: none; cursor: pointer; letter-spacing: 0.06em; text-transform: uppercase; transition: background 0.2s; text-decoration: none; position: relative; }
+.final-btn:hover { background: var(--gold-mid); }
+.final-small { font-family: var(--mono); font-size: 11px; color: rgba(255,255,255,0.25); margin-top: 14px; letter-spacing: 0.06em; line-height: 1.8; position: relative; }
+.guarantee { max-width: 560px; margin: 48px auto 0; border: 1px solid rgba(184,144,46,0.2); padding: 24px 28px; text-align: left; display: flex; gap: 20px; align-items: flex-start; position: relative; }
+.guarantee-icon { flex-shrink: 0; margin-top: 2px; }
+.guarantee h4 { font-size: 13px; font-weight: 700; color: white; margin-bottom: 6px; }
+.guarantee p { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.6; }
+
+/* ── Footer ── */
+footer { padding: 24px 40px; background: var(--ink); border-top: 1px solid rgba(184,144,46,0.15); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.footer-logo { font-family: var(--mono); font-size: 12px; color: rgba(255,255,255,0.4); }
+.footer-logo span { color: var(--gold); }
+.footer-links { font-size: 12px; color: rgba(255,255,255,0.3); display: flex; gap: 24px; flex-wrap: wrap; }
+.footer-links a { color: rgba(255,255,255,0.3); text-decoration: none; }
+.footer-links a:hover { color: var(--gold); }
+
+/* ════════════════════════════════════
+   RESPONSIVE — TABLET (max 900px)
+════════════════════════════════════ */
+@media (max-width: 900px) {
+  nav { padding: 0 24px; }
+
+  .hero { padding: 72px 24px 48px; min-height: auto; }
+  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+  .hero h1 { font-size: clamp(28px,6vw,48px); }
+  .hero-sub { max-width: 100%; }
+
+  .problem, .how, .deliverables, .proof, .faq { padding: 72px 24px; }
+  .final-cta { padding: 80px 24px; }
+
+  .del-grid { grid-template-columns: 1fr 1fr; }
+  .quotes { grid-template-columns: 1fr 1fr; }
+
+  .step { grid-template-columns: 60px 1fr; gap: 24px; }
+  .step-num { font-size: 36px; }
+
+  footer { padding: 20px 24px; }
+}
+
+/* ════════════════════════════════════
+   RESPONSIVE — MOBILE (max 600px)
+════════════════════════════════════ */
+@media (max-width: 600px) {
+  nav { padding: 0 16px; height: 52px; }
+  .nav-logo { font-size: 12px; }
+  .nav-cta { font-size: 11px; padding: 7px 12px; }
+
+  .ticker-wrap { margin-top: 52px; }
+
+  .hero { padding: 64px 16px 40px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 32px; }
+  .hero h1 { font-size: clamp(26px,8vw,40px); }
+  .hero-sub { font-size: 15px; margin-bottom: 24px; }
+  .hero-proof { gap: 20px; }
+  .hero-stat .n { font-size: 22px; }
+  .hero-stat .l { font-size: 11px; }
+
+  .price-card { padding: 24px 20px; }
+  .price-tag .amount { font-size: 40px; }
+  .price-items li { font-size: 12px; }
+  .buy-btn { font-size: 13px; padding: 14px; }
+
+  .problem, .how, .deliverables, .proof, .faq { padding: 56px 16px; }
+  .final-cta { padding: 64px 16px; }
+
+  .section-h { font-size: clamp(22px,6vw,32px); }
+
+  .problem-grid { grid-template-columns: 1fr; }
+  .prob-item { padding: 24px 20px; }
+  .prob-num { font-size: 28px; }
+
+  .step { grid-template-columns: 44px 1fr; gap: 16px; padding: 24px 0; }
+  .step-num { font-size: 28px; }
+  .step-content h3 { font-size: 17px; }
+  .step-content p { font-size: 13px; }
+
+  .del-grid { grid-template-columns: 1fr; }
+  .del-item { padding: 24px 20px; }
+
+  .quotes { grid-template-columns: 1fr; gap: 16px; }
+  .quote-card { padding: 24px 20px; }
+  .quote-text { font-size: 14px; }
+
+  .faq-q { font-size: 14px; padding: 16px 0; }
+  .faq-a { font-size: 13px; }
+
+  .final-cta h2 { font-size: clamp(24px,7vw,40px); }
+  .final-cta p { font-size: 14px; margin-bottom: 28px; }
+  .final-btn { font-size: 14px; padding: 16px 28px; width: 100%; display: block; }
+  .final-small { font-size: 10px; }
+  .guarantee { flex-direction: column; gap: 14px; padding: 20px; }
+
+  footer { padding: 20px 16px; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .footer-links { gap: 14px; }
+  .footer-links a { font-size: 11px; }
+}
+
+/* ════════════════════════════════════
+   RESPONSIVE — SMALL MOBILE (max 380px)
+════════════════════════════════════ */
+@media (max-width: 380px) {
+  .hero h1 { font-size: 24px; }
+  .hero-proof { flex-direction: column; gap: 16px; }
+  .nav-cta { display: none; }
+  .price-tag .amount { font-size: 36px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<nav>
+  <div class="nav-logo">Wealthy<span>email</span>.com</div>
+  <a href="https://wa.me/212687287799?text=Hi%2C%20I%27m%20interested%20in%20the%20deliverability%20audit" class="nav-cta">Get the audit — $497</a>
+</nav>
+
+<!-- Ticker -->
+<div class="ticker-wrap">
+  <div class="ticker-inner">
+    <span class="ticker-item">Google & Yahoo Feb 2024 changes</span>
+    <span class="ticker-item">DMARC · SPF · DKIM enforcement</span>
+    <span class="ticker-item">Thousands of brands landed in spam</span>
+    <span class="ticker-item">No warning · No grace period</span>
+    <span class="ticker-item">Audit + Fix in 72 hours</span>
+    <span class="ticker-item">$497 one-time · No retainer</span>
+    <span class="ticker-item">Google & Yahoo Feb 2024 changes</span>
+    <span class="ticker-item">DMARC · SPF · DKIM enforcement</span>
+    <span class="ticker-item">Thousands of brands landed in spam</span>
+    <span class="ticker-item">No warning · No grace period</span>
+    <span class="ticker-item">Audit + Fix in 72 hours</span>
+    <span class="ticker-item">$497 one-time · No retainer</span>
+  </div>
+</div>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-grid">
+    <div style="animation: fadeUp 0.6s ease both;">
+      <div class="hero-eyebrow">Email deliverability audit + fix</div>
+      <h1>Your emails are<br>going to spam.<br><em>Let's end that.</em></h1>
+      <p class="hero-sub">Since Google & Yahoo's February 2024 crackdown, thousands of brands are silently losing revenue to the spam folder. We audit your domain, find every issue, and fix it — done for you in 72 hours.</p>
+      <div class="hero-proof">
+        <div class="hero-stat"><div class="n">73%</div><div class="l">of brands failed new<br>requirements at launch</div></div>
+        <div class="hero-stat"><div class="n">72h</div><div class="l">average delivery time<br>from intake to fix</div></div>
+        <div class="hero-stat"><div class="n">$497</div><div class="l">one-time · audit<br>+ full fix done for you</div></div>
+      </div>
+    </div>
+
+    <div id="buy">
+      <div class="price-card">
+        <div class="price-tag">
+          <span class="amount">$497</span>
+          <span class="orig">$997</span>
+        </div>
+        <div class="price-desc">One-time · no subscription · no sales call</div>
+        <ul class="price-items">
+          <li>Full SPF, DKIM & DMARC authentication audit</li>
+          <li>Inbox placement test across 20+ mail clients</li>
+          <li>Blacklist & sender reputation check</li>
+          <li>Exact DNS fix records — copy-paste ready</li>
+          <li>ESP walkthrough (Klaviyo, Mailchimp, SendGrid)</li>
+          <li>List hygiene & spam rate recommendations</li>
+          <li>Delivered within 72 hours of intake</li>
+        </ul>
+        <a href="https://wa.me/212687287799?text=Hi%2C%20I%27m%20interested%20in%20the%20deliverability%20audit" class="buy-btn">Get the audit — $497 →</a>
+        <div class="price-note">No sales call · instant confirmation · 100% satisfaction guarantee</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Problem -->
+<section class="problem">
+  <div class="section-inner">
+    <div class="section-label reveal">What changed</div>
+    <h2 class="section-h reveal">Google and Yahoo didn't<br>send a warning. <em>They just</em><br><em>started filtering your emails.</em></h2>
+    <div class="problem-grid">
+      <div class="prob-item reveal">
+        <div class="prob-num">01</div>
+        <div class="prob-title">DMARC became mandatory</div>
+        <div class="prob-body">Any domain without a DMARC record — even p=none — is now treated as suspicious by Gmail and Yahoo. Most small brands had never touched this setting.</div>
+      </div>
+      <div class="prob-item reveal">
+        <div class="prob-num">02</div>
+        <div class="prob-title">SPF & DKIM alignment required</div>
+        <div class="prob-body">It's not enough to have SPF and DKIM records — they must align with your From: domain. A misconfiguration causes silent filtering with no bounce, no error, no notification.</div>
+      </div>
+      <div class="prob-item reveal">
+        <div class="prob-num">03</div>
+        <div class="prob-title">One-click unsubscribe enforced</div>
+        <div class="prob-body">Bulk senders must include a proper List-Unsubscribe header. Missing it flags you as a potential spammer — before a single human even reads your email.</div>
+      </div>
+      <div class="prob-item reveal">
+        <div class="prob-num">04</div>
+        <div class="prob-title">Spam rate threshold is 0.10%</div>
+        <div class="prob-body">Google now enforces a hard 0.10% spam rate limit. Cross 0.30% and your domain enters automatic bulk filtering. Most brands don't monitor this until it's too late.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="how">
+  <div class="section-inner">
+    <div class="section-label reveal">How it works</div>
+    <h2 class="section-h reveal">Pay once.<br>We fix everything.<br><em>72 hours.</em></h2>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <div class="step-content">
+          <div class="step-tag">Day 0</div>
+          <h3>You pay & fill in the intake form</h3>
+          <p>After checkout you get a short intake form — your sending domain, your ESP, and a few questions about what you're seeing. No passwords needed. Takes 5 minutes.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <div class="step-content">
+          <div class="step-tag">Day 1–2</div>
+          <h3>We run the full audit</h3>
+          <p>We check your SPF, DKIM, DMARC, sender reputation, blacklist status, and run a live inbox placement test across 20+ mail clients. Every issue is documented with its severity.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <div class="step-content">
+          <div class="step-tag">Day 2–3</div>
+          <h3>You get the report + exact fix instructions</h3>
+          <p>Your completed audit PDF lands in your inbox with every issue flagged and exact DNS records to copy-paste. ESP-specific walkthroughs included. Most clients fix everything in under a day.</p>
+        </div>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <div class="step-content">
+          <div class="step-tag">Day 3–5</div>
+          <h3>Emails start landing in the inbox</h3>
+          <p>Most clients see improved inbox placement within 48–72 hours of implementing fixes. Full reputation recovery takes 2–4 weeks depending on sending history.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Deliverables -->
+<section class="deliverables">
+  <div class="section-inner">
+    <div class="section-label reveal">What's included</div>
+    <h2 class="section-h reveal">Everything that's broken.<br><em>Fixed.</em></h2>
+    <div class="del-grid">
+      <div class="del-item reveal">
+        <div class="del-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1" y="1" width="16" height="16" rx="2" stroke="#B8902E" stroke-width="1.2"/><path d="M5 9l2.5 2.5L13 6" stroke="#B8902E" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="del-title">Authentication audit</div>
+        <div class="del-body">Every SPF, DKIM, and DMARC record checked against Google & Yahoo's 2024 standards. Misconfigurations flagged with exact fixes.</div>
+        <div class="del-time">PASS / FAIL / WARNING per check</div>
+      </div>
+      <div class="del-item reveal">
+        <div class="del-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="1" y="4" width="16" height="11" rx="1.5" stroke="#B8902E" stroke-width="1.2"/><path d="M1 7h16" stroke="#B8902E" stroke-width="1.2"/><path d="M5 11h3M5 13h5" stroke="#B8902E" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="del-title">Inbox placement test</div>
+        <div class="del-body">Live send to 20+ mailboxes — Gmail, Outlook, Yahoo, Apple Mail, and more. Screenshots and scores for every client.</div>
+        <div class="del-time">20+ mail clients tested</div>
+      </div>
+      <div class="del-item reveal">
+        <div class="del-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7" stroke="#B8902E" stroke-width="1.2"/><path d="M9 5v5l3 2" stroke="#B8902E" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="del-title">Blacklist & reputation check</div>
+        <div class="del-body">IP and domain checked against Spamhaus, Barracuda, MXToolbox, and Microsoft SNDS. Delisting steps included where needed.</div>
+        <div class="del-time">Major blocklists checked</div>
+      </div>
+      <div class="del-item reveal">
+        <div class="del-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9h10M4 5h10M4 13h6" stroke="#B8902E" stroke-width="1.2" stroke-linecap="round"/></svg>
+        </div>
+        <div class="del-title">Copy-paste DNS fix guide</div>
+        <div class="del-body">Exact records to add, modify, or remove. Formatted for Cloudflare, Namecheap, GoDaddy, and every major DNS provider.</div>
+        <div class="del-time">Zero guesswork</div>
+      </div>
+      <div class="del-item reveal">
+        <div class="del-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 3h5v5H3zM10 3h5v5h-5zM3 10h5v5H3zM10 10h5v5h-5z" stroke="#B8902E" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="del-title">ESP walkthrough</div>
+        <div class="del-body">Step-by-step screenshots for your specific platform — Klaviyo, Mailchimp, SendGrid, ActiveCampaign, ConvertKit, and more.</div>
+        <div class="del-time">Platform-specific instructions</div>
+      </div>
+      <div class="del-item reveal">
+        <div class="del-icon">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2L2 6v6c0 3.5 3 6.5 7 8 4-1.5 7-4.5 7-8V6L9 2z" stroke="#B8902E" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="del-title">List hygiene report</div>
+        <div class="del-body">Spam rate analysis, bounce rate review, and a re-engagement plan to clean your list and keep your sender score healthy long-term.</div>
+        <div class="del-time">Ongoing maintenance checklist</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Social proof -->
+<section class="proof">
+  <div class="section-inner">
+    <div class="section-label reveal">Results</div>
+    <h2 class="section-h reveal">Brands that fixed their<br>deliverability in <em>72 hours.</em></h2>
+    <div class="quotes">
+      <div class="quote-card reveal">
+        <p class="quote-text">We were getting 18% open rates for three months and couldn't figure out why. The audit found three DNS issues we didn't know existed. Fixed everything in an afternoon.</p>
+        <div class="quote-author">— DTC apparel brand · 45,000 subscribers</div>
+        <div class="quote-result">Open rate: 18% → 34% in 2 weeks</div>
+      </div>
+      <div class="quote-card reveal">
+        <p class="quote-text">Our DMARC was set to p=none since we launched. We had no idea that meant Google was routing 30–40% of our emails to spam. The fix was a 10-minute DNS change.</p>
+        <div class="quote-author">— SaaS founder · B2B email list</div>
+        <div class="quote-result">Deliverability score: 61 → 94</div>
+      </div>
+      <div class="quote-card reveal">
+        <p class="quote-text">Worth every dollar. The report was the clearest technical document I've ever received as a non-technical founder. My VA implemented everything with zero confusion.</p>
+        <div class="quote-author">— E-commerce brand · Klaviyo user</div>
+        <div class="quote-result">Out of spam within 48 hours</div>
+      </div>
+      <div class="quote-card reveal">
+        <p class="quote-text">I switched ESPs 6 months ago and my open rates never recovered. Turns out the subdomain DKIM wasn't set up on the new platform. Simple fix, huge impact.</p>
+        <div class="quote-author">— Newsletter operator · 22,000 subscribers</div>
+        <div class="quote-result">Inbox placement: 54% → 91%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="section-inner">
+    <div class="section-label reveal">Questions</div>
+    <h2 class="section-h reveal">Everything you want<br>to know <em>before buying.</em></h2>
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Do I need a developer to implement the fixes? <span class="arrow">+</span></button>
+        <div class="faq-a">Not usually. Most fixes are DNS record changes — we give you the exact values to copy-paste into your DNS provider. If you use Shopify, Klaviyo, or Mailchimp, we include platform-specific walkthroughs that don't require any technical knowledge.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">How long until I see results? <span class="arrow">+</span></button>
+        <div class="faq-a">Most clients see improved inbox placement within 48–72 hours of implementing fixes. DNS changes propagate quickly — usually within 30 minutes to a few hours. Full sender reputation recovery can take 2–4 weeks depending on your sending history.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What do you need from me to start? <span class="arrow">+</span></button>
+        <div class="faq-a">Just your sending domain and basic access to your ESP account settings. We don't need your DNS login — you'll apply the fixes yourself using our copy-paste records. A read-only ESP view is enough to verify your configuration.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">I use Klaviyo / Mailchimp — does that matter? <span class="arrow">+</span></button>
+        <div class="faq-a">Yes — and we account for it. The audit is done at the domain DNS level, not the platform level. But we include platform-specific walkthroughs for all major ESPs so you know exactly which settings to change inside your platform as well as at the DNS level.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">My emails seem fine — should I still get audited? <span class="arrow">+</span></button>
+        <div class="faq-a">Yes. The most dangerous deliverability issues are invisible — they don't cause bounces or errors. Emails are simply filtered before recipients see them. Open rate declines of 10–20% often go unnoticed or get blamed on content. A proactive audit is the only way to know for sure.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">What's your guarantee? <span class="arrow">+</span></button>
+        <div class="faq-a">If you follow the fix guide and your deliverability score doesn't improve within 14 days, you get a full refund — no questions asked. We've never had to issue one, but the guarantee is unconditional.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Can you implement the fixes for me? <span class="arrow">+</span></button>
+        <div class="faq-a">Yes — if you'd prefer everything handled for you, we offer a Done-For-You implementation add-on for an additional $297. Everything resolved within 72 hours, guaranteed. Reply after purchase to add this.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="final-cta">
+  <div class="eyebrow">One-time · no retainer · 72-hour delivery</div>
+  <h2>Stop losing revenue<br>to the <em>spam folder.</em></h2>
+  <p>Every day your emails land in spam is revenue you won't get back. The fix is faster than you think.</p>
+  <a href="https://wa.me/212687287799?text=Hi%2C%20I%27m%20interested%20in%20the%20deliverability%20audit" class="final-btn">Get the audit — $497</a>
+  <div class="final-small">No sales call · +212 687 287799 · hello@wealthyemail.com</div>
+  <div class="guarantee">
+    <div class="guarantee-icon">
+      <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M14 2L4 7v9c0 6 4.5 11.5 10 13 5.5-1.5 10-7 10-13V7L14 2z" stroke="rgba(184,144,46,0.5)" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 14l3.5 3.5L19 10" stroke="rgba(184,144,46,0.5)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <div>
+      <h4>100% satisfaction guarantee</h4>
+      <p>Follow the fix guide. If your deliverability doesn't improve within 14 days, you get a full refund. No questions, no hoops, no fine print.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-logo">Wealthy<span>email</span>.com</div>
+  <div class="footer-links">
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="mailto:hello@wealthyemail.com">hello@wealthyemail.com</a>
+  </div>
+</footer>
+
+<script>
+function toggleFaq(btn) {
+  const answer = btn.nextElementSibling;
+  const isOpen = btn.classList.contains('open');
+  document.querySelectorAll('.faq-q').forEach(b => { b.classList.remove('open'); b.nextElementSibling.classList.remove('open'); });
+  if (!isOpen) { btn.classList.add('open'); answer.classList.add('open'); }
+}
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
